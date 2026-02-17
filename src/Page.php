@@ -34,7 +34,7 @@ class Page
             throw new \Exception('Only the following fields are available:'.implode(',', array_keys($this->info)));
         }
 
-        $this->info = array_map('static::normalize', $info + $this->info);
+        $this->info = array_map([static::class, 'normalize'], $info + $this->info);
 
         $this->config = $config;
     }
@@ -52,6 +52,9 @@ class Page
      */
     protected static function normalize($value)
     {
+        if (!isset($value)) {
+            return null;
+        }
         return trim(strip_tags(htmlspecialchars_decode(preg_replace('/\s+/', ' ', $value))));
     }
 
@@ -183,7 +186,7 @@ class Page
      */
     public function getUrl()
     {
-        return $this->info['url'];
+        return $this->info['url'] ?? null;
     }
 
     /**
@@ -193,7 +196,7 @@ class Page
      */
     public function getTitle()
     {
-        return $this->info['title'];
+        return $this->info['title'] ?? null;
     }
 
     /**
@@ -203,7 +206,7 @@ class Page
      */
     public function getText()
     {
-        return $this->info['text'];
+        return $this->info['text'] ?? null;
     }
 
     /**
@@ -213,7 +216,7 @@ class Page
      */
     public function getImage()
     {
-        return $this->info['image'];
+        return $this->info['image'] ?? null;
     }
 
     /**
@@ -223,7 +226,7 @@ class Page
      */
     public function getIcon()
     {
-        return $this->info['icon'];
+        return $this->info['icon'] ?? null;
     }
 
     /**
@@ -233,7 +236,7 @@ class Page
      */
     public function getTwitterUser()
     {
-        return $this->info['twitterUser'];
+        return $this->info['twitterUser'] ?? null;
     }
 
     /**
@@ -249,7 +252,7 @@ class Page
             return $this->info;
         }
 
-        $data = array();
+        $data = [];
 
         foreach ($info as $name => $rename) {
             if (is_int($name)) {
